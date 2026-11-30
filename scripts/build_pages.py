@@ -139,17 +139,17 @@ legal_page('mentions-legales.html', 'Mentions légales',
             <dt>Site web</dt><dd><a href="https://dyroweb.online">dyroweb.online</a></dd>
             <dt>N° RCS</dt><dd>A47735 (Registre de commerce et des sociétés de Luxembourg)</dd>
             <dt>Autorisation d’établissement</dt><dd>N° 10201636/0, délivrée le 23 octobre 2026 par le ministère de l’Économie</dd>
-            <dt>N° TVA</dt><dd>Immatriculation en cours</dd>
+            <dt>N° TVA</dt><dd>LU37967501</dd>
           </dl>'''),
   ('publication', 'Directeur de la publication', '          <p>Dany Martins Freitas.</p>'),
   ('hebergement', 'Hébergement', f'''          <p>Le site est hébergé par Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre (<a href="https://www.hostinger.com" rel="noopener">hostinger.com</a>).</p>'''),
-  ('propriete', 'Propriété intellectuelle', '''          <p>L’ensemble des éléments du site (textes, logo DYRO WEB, éléments graphiques, animations et code) est la propriété de Dyro Studios, sauf mention contraire.</p>
+  ('propriete', 'Propriété intellectuelle', '''          <p>L’ensemble des éléments du site (textes, logo DYRO WEB, éléments graphiques, animations et code) est la propriété de Dany Martins Freitas (DYRO WEB), sauf mention contraire.</p>
           <p>Toute reproduction, représentation ou adaptation, totale ou partielle, sans autorisation écrite préalable est interdite.</p>'''),
-  ('responsabilite', 'Responsabilité', '''          <p>Les informations publiées sur ce site sont fournies à titre indicatif et peuvent évoluer. Les prix affichés sont indicatifs et exprimés hors TVA : seul le devis accepté fait foi.</p>
+  ('responsabilite', 'Responsabilité', '''          <p>Les informations publiées sur ce site sont fournies à titre indicatif et peuvent évoluer. Les prix affichés sont indicatifs et exprimés hors TVA (TVA luxembourgeoise de 17 % en sus, sauf autoliquidation par un client professionnel établi dans un autre État membre de l’Union européenne) : seul le devis accepté fait foi.</p>
           <p>DYRO WEB ne peut être tenue responsable du contenu des sites externes vers lesquels renvoient des liens.</p>'''),
   ('donnees', 'Données personnelles', '          <p>Le traitement de vos données personnelles est décrit dans notre <a href="confidentialite.html">politique de confidentialité</a>.</p>'),
   ('droit', 'Droit applicable', '          <p>Le présent site et ses mentions légales sont soumis au droit luxembourgeois.</p>'),
-])
+], updated='Dernière mise à jour : 30 novembre 2026')
 
 legal_page('confidentialite.html', 'Politique de confidentialité',
   'Politique de confidentialité de DYRO WEB : données collectées, finalités, durées de conservation et vos droits (RGPD).', [
