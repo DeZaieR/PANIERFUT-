@@ -1,4 +1,4 @@
-/* DYRO STUDIOS — formulaire de devis */
+/* DYRO STUDIOS — formulaires de devis (/contact/) et d'essai (/essai/) */
 (() => {
   'use strict';
   const form = document.getElementById('devis');
@@ -15,15 +15,22 @@
   const ALIAS = { 'retouche': 'retouche-lumiere-couleurs', 'video': 'video-immobiliere', 'carrousel': 'carrousel-social', 'essential': 'auto-essential', 'cinematic': 'auto-cinematic', 'premium': 'auto-premium', 'forfait-mensuel': 'auto-forfait' };
   const q = new URLSearchParams(location.search);
   let type = slug(q.get('type'));
+  // Anciens liens « contact/?type=essai » : vers la page d'essai dédiée (formulaire court)
+  if (type === 'essai' && form.querySelector('input[type=radio][name=type]')) {
+    const l = form.dataset.lang || 'fr';
+    location.replace((l === 'fr' ? '/' : `/${l}/`) + 'essai/');
+    return;
+  }
   let offre = slug(q.get('offre'));
   offre = ALIAS[offre] || offre;
-  const sel = $('#f-offre');
-  if (offre && sel.querySelector(`option[value="${offre}"]`)) sel.value = offre;
+  const sel = $('#f-offre'); // absent du formulaire d'essai
+  const radio = v => form.querySelector(`input[type=radio][name=type][value="${v}"]`);
+  if (sel && offre && sel.querySelector(`option[value="${offre}"]`)) sel.value = offre;
   if (!type && /^(auto|pub)-/.test(offre)) type = 'pub';
-  if (['essai', 'devis', 'partenariat', 'pub'].includes(type)) form.querySelector(`input[name=type][value="${type}"]`).checked = true;
-  sel.addEventListener('change', () => {
-    if (/^(auto|pub)-/.test(sel.value)) form.querySelector('input[name=type][value=pub]').checked = true;
-    else if (sel.value === 'agence-partenaire') form.querySelector('input[name=type][value=partenariat]').checked = true;
+  if (['essai', 'devis', 'partenariat', 'pub'].includes(type) && radio(type)) radio(type).checked = true;
+  sel?.addEventListener('change', () => {
+    if (/^(auto|pub)-/.test(sel.value)) radio('pub').checked = true;
+    else if (sel.value === 'agence-partenaire') radio('partenariat').checked = true;
   });
 
   // Photo : choix, glisser-déposer, aperçu
@@ -76,8 +83,7 @@
     let ok = true;
     form.querySelectorAll('.err').forEach(e => e.remove());
     form.querySelectorAll('.is-err').forEach(e => e.classList.remove('is-err'));
-    ['nom', 'societe', 'email', 'pays', 'message'].forEach(n => {
-      const el = form.elements[n];
+    form.querySelectorAll('input[required]:not([type=checkbox]), select[required], textarea[required]').forEach(el => {
       if (!el.value.trim()) { showErr(el, M('req')); ok = false; }
     });
     const em = form.elements.email;
@@ -95,7 +101,8 @@
   const btnHTML = btn.innerHTML;
   const fallback = () => {
     const f = form.elements;
-    const body = [`Type : ${f.type.value}`, `Offre : ${sel.options[sel.selectedIndex].text}`, `Nom : ${f.nom.value}`, `Entreprise : ${f.societe.value}`, `Email : ${f.email.value}`, `Téléphone : ${f.tel.value}`, `Pays : ${f.pays.value}`, `Lien : ${f.lien.value}`, '', f.message.value].join('\n');
+    const v = n => (f[n] && f[n].value) || '';
+    const body = [`Type : ${v('type')}`, `Offre : ${sel ? sel.options[sel.selectedIndex].text : '—'}`, `Nom : ${v('nom')}`, `Entreprise : ${v('societe')}`, `Email : ${v('email')}`, `Téléphone : ${v('tel')}`, `Pays : ${v('pays')}`, `Lien : ${v('lien')}`, '', v('message')].join('\n');
     return `mailto:${MAIL}?subject=${encodeURIComponent('Demande — ' + f.type.value)}&body=${encodeURIComponent(body)}`;
   };
   const fail = key => {

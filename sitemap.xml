@@ -37,6 +37,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dyrostudios.com/en/contact/"/>
   </url>
   <url>
+    <loc>https://dyrostudios.com/essai/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dyrostudios.com/essai/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dyrostudios.com/de/essai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyrostudios.com/en/essai/"/>
+  </url>
+  <url>
+    <loc>https://dyrostudios.com/de/essai/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dyrostudios.com/essai/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dyrostudios.com/de/essai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyrostudios.com/en/essai/"/>
+  </url>
+  <url>
+    <loc>https://dyrostudios.com/en/essai/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dyrostudios.com/essai/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dyrostudios.com/de/essai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyrostudios.com/en/essai/"/>
+  </url>
+  <url>
     <loc>https://dyrostudios.com/publicites/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://dyrostudios.com/publicites/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dyrostudios.com/de/publicites/"/>

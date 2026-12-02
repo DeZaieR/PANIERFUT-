@@ -492,6 +492,12 @@ body:has(form#devis) { padding-bottom: 0; }
 /* Formulaire */
 .form-wrap { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
 .assure { display: grid; gap: 14px; margin-top: 30px; }
+/* Page d'essai : sur mobile, le formulaire passe juste après l'accroche, les garanties ensuite */
+@media (max-width: 900px) {
+  .page-essai .form-wrap > div:first-child { display: contents; }
+  .page-essai .form-wrap > .form { order: 1; }
+  .page-essai .form-wrap .assure { order: 2; margin-top: 0; }
+}
 .assure li { display: flex; gap: 14px; padding: 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
 .assure svg { width: 26px; height: 26px; flex-shrink: 0; fill: none; stroke: var(--sand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .assure strong { display: block; font-family: var(--f-disp); font-size: 1.0625rem; margin-bottom: 2px; }

@@ -27,6 +27,7 @@ LOCALES = {'fr': 'fr_LU', 'de': 'de_LU', 'en': 'en_GB'}
 PAGES = [
     ('index.html', '', LANGS),
     ('contact.html', 'contact/', LANGS),
+    ('essai.html', 'essai/', LANGS),
     ('publicites.html', 'publicites/', LANGS),
     ('mentions-legales.html', 'mentions-legales/', ['fr']),
     ('confidentialite.html', 'confidentialite/', ['fr']),

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{meta.es.title::Essai gratuit : 1 photo aménagée offerte | DYRO STUDIOS}}</title>
+<meta name="description" content="{{meta.es.desc::Testez le home staging virtuel sur une de vos photos : envoyez une pièce vide, recevez le visuel aménagé par email. Offert, sans engagement, sans carte bancaire.}}">
+<meta property="og:title" content="{{meta.es.title::Essai gratuit : 1 photo aménagée offerte | DYRO STUDIOS}}">
+<meta property="og:description" content="{{meta.es.desc::Testez le home staging virtuel sur une de vos photos : envoyez une pièce vide, recevez le visuel aménagé par email. Offert, sans engagement, sans carte bancaire.}}">
+{{> head}}
+<script src="/assets/js/contact.js?v=3" defer></script>
+</head>
+<body class="page-contact page-essai">
+{{> header}}
+<main id="contenu" tabindex="-1">
+  <section class="phero">
+    <div class="hero__glow" aria-hidden="true"><span></span><span></span></div>
+    <div class="wrap form-wrap">
+      <div>
+        <p class="eyebrow" data-reveal>{{es.eyebrow::Essai gratuit}}</p>
+        <h1 class="h1" data-split>{{es.title::Testez sur <em>une de vos photos.</em>}}</h1>
+        <p class="lead" data-reveal>{{es.lead::Envoyez la photo d’une pièce vide ou à rafraîchir : nous vous renvoyons le visuel aménagé par email. Offert, sans engagement, sans carte bancaire.}}</p>
+        <ul class="assure" data-stagger>
+          <li data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><div><strong>{{es.a1.t::Trois champs et une photo}}</strong><p>{{es.a1.p::Le brief détaillé peut venir après, si le résultat vous plaît.}}</p></div></li>
+          <li data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14"/></svg><div><strong>{{ctp.a1.t::1 photo offerte pour tester}}</strong><p>{{ctp.a1.p::Par nouvelle agence, sans engagement, si la photo s’y prête.}}</p></div></li>
+          <li data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z"/></svg><div><strong>{{ctp.a3.t::Vos photos restent privées}}</strong><p>{{ctp.a3.p::Utilisées uniquement pour répondre à votre demande. Aucun paiement sur ce site.}}</p></div></li>
+          <li data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><div><strong>{{es.a4.t::Un projet plus large ?}}</strong><p><a href="{{@url contact/}}?type=devis"><b>{{es.a4.l::Demandez directement un devis}}</b></a></p></div></li>
+        </ul>
+      </div>
+
+      <div class="form" data-reveal>
+        <form id="devis" novalidate action="/api/contact.php" method="post" enctype="multipart/form-data" data-hero-actions
+          data-lang="{{@lang}}"
+          data-m-req="{{f.m.req::Ce champ est obligatoire.}}"
+          data-m-email="{{f.m.email::Indiquez une adresse email valide.}}"
+          data-m-file="{{f.m.file::Format accepté : JPG, PNG ou WebP, 10 Mo maximum.}}"
+          data-m-trial="{{f.m.trial::Pour un essai, ajoutez une photo ou un lien.}}"
+          data-m-auth="{{f.m.auth::Merci de confirmer que vous pouvez transmettre ces photos.}}"
+          data-m-check="{{f.m.check::Vérifiez les champs signalés.}}"
+          data-m-fail="{{f.m.fail::L’envoi n’a pas abouti. Réessayez, ou écrivez-nous directement :}}"
+          data-m-wait="{{f.m.wait::Trop de demandes en peu de temps. Réessayez dans quelques minutes, ou écrivez-nous :}}"
+          data-m-sending="{{f.m.sending::Envoi en cours…}}"
+          data-m-remove="{{f.m.remove::Retirer}}">
+          <p class="form__req">{{f.req::Les champs marqués * sont obligatoires.}}</p>
+          <input type="hidden" name="type" value="essai">
+          <div class="field"><label class="lbl" for="f-nom">{{f.name::Votre nom *}}</label><input id="f-nom" name="nom" autocomplete="name" required maxlength="120"></div>
+          <div class="field"><label class="lbl" for="f-societe">{{f.company::Agence / entreprise *}}</label><input id="f-societe" name="societe" autocomplete="organization" required maxlength="160"></div>
+          <div class="field"><label class="lbl" for="f-email">{{f.email::Email professionnel *}}</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+          <div class="field">
+            <span class="lbl" id="f-photo-l">{{es.photo::Votre photo *}}</span>
+            <label class="drop" data-drop>
+              <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-labelledby="f-photo-l">
+              <span class="drop__ico" data-drop-ico><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg></span>
+              <span><strong data-drop-name>{{f.photo.pick::Choisir ou glisser une photo}}</strong><span data-drop-info>{{f.photo.fmt::JPG, PNG ou WebP · 10 Mo maximum}}</span></span>
+            </label>
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-lien">{{es.link::Ou un lien vers la photo}}</label>
+            <input id="f-lien" name="lien" type="url" inputmode="url" maxlength="500" placeholder="https://">
+            <span class="hint">{{es.link.h::Annonce en ligne, WeTransfer, Google Drive, Dropbox…}}</span>
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-msg">{{es.msg::Pièce et style souhaité (facultatif)}}</label>
+            <textarea id="f-msg" name="message" maxlength="1000" rows="2" placeholder="{{es.msg.ph::Ex. : salon, style naturel et lumineux.}}"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="t" value="">
+          <input type="hidden" name="lang" value="{{@lang}}">
+          <label class="check"><input type="checkbox" name="auth" value="1"><span>{{es.auth::Je confirme être autorisé(e) à transmettre cette photo et à demander son traitement. *}}</span></label>
+          <label class="check"><input type="checkbox" name="rgpd" value="1" required><span>{{f.rgpd::J’accepte que mes coordonnées et éléments transmis soient utilisés pour répondre à ma demande, selon la <a href="/confidentialite/">politique de confidentialité</a>. *}}</span></label>
+          <label class="check"><input type="checkbox" name="news" value="1"><span>{{f.news::J’accepte de recevoir de temps en temps les nouveautés de DYRO STUDIOS par email (facultatif, désinscription à tout moment).}}</span></label>
+          <button class="btn btn--gold btn--lg form__send" type="submit" data-magnetic>{{es.send::Recevoir ma photo d’essai}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="form__note">{{es.note::Offert et sans engagement. Résultat par email.}}</p>
+          <div class="form__alert" role="alert" hidden></div>
+        </form>
+        <div class="done" hidden tabindex="-1">
+          <div class="done__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2>{{f.done.t::Merci, c’est envoyé.}}</h2>
+          <p>{{es.done.p::Nous avons bien reçu votre photo. Nous vérifions qu’elle se prête à l’essai, puis vous envoyons le résultat par email. Une confirmation vient de vous être envoyée.}}</p>
+          <p class="fine">{{f.done.spam::Pensez à vérifier vos courriers indésirables.}}</p>
+          <p style="margin-top:24px"><a class="btn btn--ghost" href="{{@url}}">{{f.done.back::Retour à l’accueil}}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{{> footer}}
+</body>
+</html>

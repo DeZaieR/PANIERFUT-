@@ -8,7 +8,7 @@
 <meta property="og:title" content="{{meta.ct.title::Devis et essai gratuit | DYRO STUDIOS}}">
 <meta property="og:description" content="{{meta.ct.desc::Demandez un devis ou testez une photo gratuitement : home staging virtuel, rénovation virtuelle, vidéos et publicités par IA. Réponse par email, aucun paiement en ligne.}}">
 {{> head}}
-<script src="/assets/js/contact.js?v=2" defer></script>
+<script src="/assets/js/contact.js?v=3" defer></script>
 </head>
 <body class="page-contact">
 {{> header}}
@@ -29,7 +29,7 @@
       </div>
 
       <div class="form" data-reveal>
-        <form id="devis" novalidate action="/api/contact.php" method="post" enctype="multipart/form-data"
+        <form id="devis" novalidate action="/api/contact.php" method="post" enctype="multipart/form-data" data-hero-actions
           data-lang="{{@lang}}"
           data-m-req="{{f.m.req::Ce champ est obligatoire.}}"
           data-m-email="{{f.m.email::Indiquez une adresse email valide.}}"

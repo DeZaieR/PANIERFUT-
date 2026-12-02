@@ -70,7 +70,9 @@ if ($lien !== '' && !preg_match('~^https?://~i', $lien)) {
 if ($lien !== '' && !filter_var($lien, FILTER_VALIDATE_URL)) {
     reply(422, ['ok' => false, 'error' => 'link']);
 }
-if ($nom === '' || $societe === '' || $pays === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !$rgpd) {
+// Essai (page /essai/) : formulaire court, sans pays ni description de projet obligatoires
+$short = $type === 'essai';
+if ($nom === '' || $societe === '' || (!$short && ($pays === '' || $message === '')) || !filter_var($email, FILTER_VALIDATE_EMAIL) || !$rgpd) {
     reply(422, ['ok' => false, 'error' => 'invalid']);
 }
 
@@ -173,7 +175,7 @@ $rows = [
     'Entreprise' => $societe,
     'Email'      => $email,
     'Téléphone'  => $tel !== '' ? $tel : '—',
-    'Pays'       => $pays,
+    'Pays'       => $pays !== '' ? $pays : '—',
     'Lien'       => $lien !== '' ? $lien : '—',
     'Photo'      => $photoLink !== '' ? $photoLink : ($photo ? $photo['name'] . ' (jointe)' : '—'),
 ];
@@ -181,7 +183,7 @@ $body = '';
 foreach ($rows as $k => $v) {
     $body .= $k . str_repeat(' ', max(1, 12 - (function_exists('mb_strlen') ? mb_strlen($k) : strlen($k)))) . ': ' . $v . "\n";
 }
-$body .= "\nProjet :\n" . $message . "\n\n---\n";
+$body .= "\nProjet :\n" . ($message !== '' ? $message : '—') . "\n\n---\n";
 $body .= 'Langue du site : ' . strtoupper($lang) . "\n";
 $body .= 'Reçu le : ' . date('d/m/Y H:i') . "\n";
 $body .= 'Consentement RGPD : oui · Autorisation photos : ' . ($auth ? 'oui' : 'sans objet') . ' · Newsletter : ' . ($news ? 'oui' : 'non') . "\n";
