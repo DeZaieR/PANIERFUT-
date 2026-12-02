@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://dyrostudios.com/publicites/">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=10">
+<link rel="stylesheet" href="/assets/css/site.css?v=11">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -28,7 +28,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=6" defer></script>
+<script src="/assets/js/site.js?v=7" defer></script>
 
 </head>
 <body class="page-ads">
@@ -80,7 +80,8 @@
 <main id="contenu" tabindex="-1">
   <section class="phero">
     <div class="hero__glow" aria-hidden="true"><span></span><span></span></div>
-    <div class="wrap">
+    <div class="wrap ads-hero">
+      <div>
       <p class="eyebrow" data-reveal>AI ads</p>
       <h1 class="h1" data-split>Your vehicles and products, <em>on the big screen.</em></h1>
       <p class="lead" data-reveal>Cinematic video ads, produced 100% remotely from your photos. You approve the quote, then every shot before delivery.</p>
@@ -88,6 +89,15 @@
         <a href="#auto" data-reveal><strong>Car ads</strong><span>From €149 excl. VAT</span></a>
         <a href="#marques" data-reveal><strong>Brands & products</strong><span>From €249 excl. VAT</span></a>
       </div>
+      </div>
+      <figure class="reel" data-reveal>
+        <div class="reel__frame">
+          <video data-vid muted loop playsinline preload="none" poster="/assets/img/pub-auto-demo.webp" width="540" height="960" aria-label="Demo of an AI-generated car ad: a sports car takes shape in an underground car park."><source src="/assets/video/pub-auto-demo.mp4" type="video/mp4"></video>
+          <span class="chip">AI demo · non-contractual</span>
+          <button class="vid__btn" type="button" data-vid-btn data-l-pause="Pause the video" data-l-play="Play the video" aria-label="Play the video"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+        </div>
+        <figcaption>Reel format, 14 seconds. Demo with no link to the manufacturer.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -152,7 +162,7 @@
   <section class="sec" id="marques" aria-labelledby="brand-title">
     <div class="wrap">
       <div class="split">
-        <div class="split__media" data-reveal="clip"><img data-parallax src="/assets/img/pub-marques-1200.webp" srcset="/assets/img/pub-marques-640.webp 640w, /assets/img/pub-marques-1200.webp 1200w" sizes="(min-width: 900px) 560px, 92vw" width="1200" height="686" loading="lazy" alt="AI-generated ad composition – perfume and clothing in a studio"><span class="chip">AI demo · non-contractual</span></div>
+        <div class="split__media" data-reveal="clip"><video data-vid muted loop playsinline preload="none" poster="/assets/img/pub-parfum-demo.webp" width="960" height="540" aria-label="Demo of an AI-generated perfume ad: a DYRO STUDIOS bottle surrounded by fruit and flowers."><source src="/assets/video/pub-parfum-demo.mp4" type="video/mp4"></video><span class="chip">AI demo · non-contractual</span><button class="vid__btn" type="button" data-vid-btn data-l-pause="Pause the video" data-l-play="Play the video" aria-label="Play the video"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
         <div>
           <p class="eyebrow" data-reveal>Brands, products & businesses</p>
           <h2 id="brand-title" class="h2" data-split>Your product. <em>Our creativity.</em></h2>

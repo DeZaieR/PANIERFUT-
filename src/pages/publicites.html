@@ -14,7 +14,8 @@
 <main id="contenu" tabindex="-1">
   <section class="phero">
     <div class="hero__glow" aria-hidden="true"><span></span><span></span></div>
-    <div class="wrap">
+    <div class="wrap ads-hero">
+      <div>
       <p class="eyebrow" data-reveal>{{ads.eyebrow::Publicités par IA}}</p>
       <h1 class="h1" data-split>{{adsp.title::Vos véhicules et vos produits, <em>au cinéma.</em>}}</h1>
       <p class="lead" data-reveal>{{adsp.lead::Des vidéos publicitaires cinématiques, produites 100 % à distance à partir de vos photos. Vous validez le devis, puis chaque plan avant livraison.}}</p>
@@ -22,6 +23,15 @@
         <a href="#auto" data-reveal><strong>{{ads.auto.t::Publicités automobiles}}</strong><span>{{ads.auto.price::Dès 149 € HT}}</span></a>
         <a href="#marques" data-reveal><strong>{{ads.brand.t::Marques & produits}}</strong><span>{{ads.brand.price::Dès 249 € HT}}</span></a>
       </div>
+      </div>
+      <figure class="reel" data-reveal>
+        <div class="reel__frame">
+          <video data-vid muted loop playsinline preload="none" poster="/assets/img/pub-auto-demo.webp" width="540" height="960" aria-label="{{adsp.v1.alt::Démo de publicité automobile générée par IA : une voiture de sport prend forme dans un parking souterrain.}}"><source src="/assets/video/pub-auto-demo.mp4" type="video/mp4"></video>
+          <span class="chip">{{adsp.demo::Démonstration IA · non contractuelle}}</span>
+          <button class="vid__btn" type="button" data-vid-btn data-l-pause="{{adsp.pause::Mettre la vidéo en pause}}" data-l-play="{{adsp.play::Lire la vidéo}}" aria-label="{{adsp.play::Lire la vidéo}}"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+        </div>
+        <figcaption>{{adsp.v1.cap::Format Reel, 14 secondes. Démo sans lien avec le constructeur.}}</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -86,7 +96,7 @@
   <section class="sec" id="marques" aria-labelledby="brand-title">
     <div class="wrap">
       <div class="split">
-        <div class="split__media" data-reveal="clip"><img data-parallax src="/assets/img/pub-marques-1200.webp" srcset="/assets/img/pub-marques-640.webp 640w, /assets/img/pub-marques-1200.webp 1200w" sizes="(min-width: 900px) 560px, 92vw" width="1200" height="686" loading="lazy" alt="{{ads.brand.alt::Composition publicitaire générée par IA — parfum et vêtement en studio}}"><span class="chip">{{adsp.demo::Démonstration IA · non contractuelle}}</span></div>
+        <div class="split__media" data-reveal="clip"><video data-vid muted loop playsinline preload="none" poster="/assets/img/pub-parfum-demo.webp" width="960" height="540" aria-label="{{adsp.v2.alt::Démo de publicité parfum générée par IA : un flacon DYRO STUDIOS entouré de fruits et de fleurs.}}"><source src="/assets/video/pub-parfum-demo.mp4" type="video/mp4"></video><span class="chip">{{adsp.demo::Démonstration IA · non contractuelle}}</span><button class="vid__btn" type="button" data-vid-btn data-l-pause="{{adsp.pause::Mettre la vidéo en pause}}" data-l-play="{{adsp.play::Lire la vidéo}}" aria-label="{{adsp.play::Lire la vidéo}}"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
         <div>
           <p class="eyebrow" data-reveal>{{brand.eyebrow::Marques, produits & entreprises}}</p>
           <h2 id="brand-title" class="h2" data-split>{{brand.title::Votre produit. <em>Notre créativité.</em>}}</h2>

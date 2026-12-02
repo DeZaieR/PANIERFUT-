@@ -46,6 +46,7 @@ AddDefaultCharset utf-8
   ExpiresByType image/webp "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType application/xml "access plus 1 day"
 </IfModule>

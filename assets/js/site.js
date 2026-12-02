@@ -18,6 +18,30 @@
     }).observe(cta);
   }
 
+  /* Vidéos de démo : muettes, lues seulement quand elles sont à l'écran, jamais en mouvement réduit ;
+     le bouton met en pause ou relance (accessibilité : contenu animé de plus de 5 s). */
+  function videos() {
+    $$('video[data-vid]').forEach((v) => {
+      const btn = v.parentElement.querySelector('[data-vid-btn]');
+      let held = reduce;
+      const sync = () => {
+        if (!btn) return;
+        btn.classList.toggle('is-paused', v.paused);
+        btn.setAttribute('aria-label', v.paused ? btn.dataset.lPlay : btn.dataset.lPause);
+      };
+      const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+      v.addEventListener('play', sync);
+      v.addEventListener('pause', sync);
+      btn?.addEventListener('click', () => { if (v.paused) { held = false; play(); } else { held = true; v.pause(); } });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) { if (!held) play(); } else if (!v.paused) v.pause();
+        }, { threshold: 0.3 }).observe(v);
+      } else if (!held) play();
+      sync();
+    });
+  }
+
   function init() {
     splitWords();
     reveals();
@@ -29,6 +53,7 @@
     gallery();
     faq();
     counters();
+    videos();
     if (!reduce) {
       marquee();
       spotlight();
