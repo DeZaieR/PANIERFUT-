@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=6">
-<link rel="stylesheet" href="/assets/css/style.css?v=23">
+<link rel="stylesheet" href="/assets/css/style.css?v=24">
 <!-- analytics:start -->
 <!-- Mesure d'audience maison, sans cookies : code en bas de assets/js/main.js, serveur dans api/_stats.php.
      Tableau de bord : https://dyrostudios.com/stats/ (les deux sites). -->
@@ -58,7 +58,7 @@
     if (lang !== 'fr' && !window.DYRO_I18N) {
       if (lang !== page) r.classList.add('i18n-wait');
       var el = document.createElement('script');
-      el.src = '/assets/js/i18n.js?v=23';
+      el.src = '/assets/js/i18n.js?v=24';
       el.id = 'dyro-i18n';
       document.head.appendChild(el);
       setTimeout(function () { r.classList.remove('i18n-wait'); }, 3000);
@@ -216,7 +216,7 @@
    "name": "E depois do lançamento?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Três fórmulas, com um compromisso de 12 meses. Todas incluem alojamento, atualizações técnicas e de segurança, cópias de segurança, vigilância do site e correção de avarias. Essentiel (49 € + IVA / mês) acrescenta 30 minutos de alterações por mês: textos, fotos, horários. Pro (99 € + IVA / mês) passa a 2 horas e acrescenta o acompanhamento das suas posições no Google. Croissance (199 € + IVA / mês) oferece 5 horas por mês, o acompanhamento no Google e uma nova página ou um artigo por trimestre. Com os Packs Pro e Croissance, os 3 primeiros meses são oferecidos."
+    "text": "Três fórmulas, com um compromisso de 12 meses. Todas incluem alojamento, atualizações técnicas e de segurança, cópias de segurança, vigilância do site e correção de avarias. Essentiel (49 € + IVA / mês) acrescenta 30 minutos de alterações por mês: textos, fotos, horários. Pro (99 € + IVA / mês) passa a 2 horas e acrescenta o acompanhamento das suas posições no Google. Croissance (199 € + IVA / mês) oferece 5 horas por mês, o acompanhamento no Google e uma nova página ou um artigo por trimestre. Com os Packs Pro e Croissance, a fórmula Pro é oferecida durante 3 meses. Depois, nada começa automaticamente: escolhe uma fórmula, com um compromisso de 12 meses, ou termina e recebe os ficheiros e os acessos do seu site, sem custos."
    }
   },
   {
@@ -307,6 +307,7 @@
     <nav class="nav" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.aria">
       <span class="nav__pill" aria-hidden="true"></span>
       <a href="#services" class="nav__link" data-roll data-i18n="nav.services">Serviços</a>
+      <a href="#realisations" class="nav__link" data-roll data-i18n="nav.work">Trabalhos</a>
       <a href="#pourquoi" class="nav__link" data-roll data-i18n="nav.why">Porquê nós</a>
       <a href="#methode" class="nav__link" data-roll data-i18n="nav.method">Método</a>
       <a href="#offres" class="nav__link" data-roll data-i18n="nav.offers">Preços</a>
@@ -344,12 +345,13 @@
 <div class="menu" id="menu" hidden>
   <nav class="container menu__inner" aria-label="Menu móvel" data-i18n-attr="aria-label:menu.aria">
     <a href="#services" class="menu__link" style="--i:0" data-i18n="nav.services">Serviços</a>
-    <a href="#pourquoi" class="menu__link" style="--i:1" data-i18n="nav.why">Porquê nós</a>
-    <a href="#methode" class="menu__link" style="--i:2" data-i18n="nav.method">Método</a>
-    <a href="#offres" class="menu__link" style="--i:3" data-i18n="nav.offers">Preços</a>
-    <a href="#faq" class="menu__link" style="--i:4" data-i18n="nav.faq">FAQ</a>
-    <a href="#contact" class="menu__link" style="--i:5" data-i18n="nav.contact">Contacto</a>
-    <div class="menu__langs" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label" style="--i:6">
+    <a href="#realisations" class="menu__link" style="--i:1" data-i18n="nav.work">Trabalhos</a>
+    <a href="#pourquoi" class="menu__link" style="--i:2" data-i18n="nav.why">Porquê nós</a>
+    <a href="#methode" class="menu__link" style="--i:3" data-i18n="nav.method">Método</a>
+    <a href="#offres" class="menu__link" style="--i:4" data-i18n="nav.offers">Preços</a>
+    <a href="#faq" class="menu__link" style="--i:5" data-i18n="nav.faq">FAQ</a>
+    <a href="#contact" class="menu__link" style="--i:6" data-i18n="nav.contact">Contacto</a>
+    <div class="menu__langs" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label" style="--i:7">
       <button type="button" data-set-lang="fr" lang="fr" aria-current="true">FR</button>
       <button type="button" data-set-lang="de" lang="de" aria-current="false">DE</button>
       <button type="button" data-set-lang="en" lang="en" aria-current="false">EN</button>
@@ -553,6 +555,72 @@
   </section>
 
   <!-- POURQUOI (bento) -->
+  <section class="section work" id="realisations" aria-labelledby="work-title">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal data-i18n="work.eyebrow">Trabalhos</p>
+        <h2 class="section__title" id="work-title" data-split data-i18n="work.title">Como o seu site poderia ser.</h2>
+        <p class="section__lead" data-reveal data-i18n="work.lead">Um site real, online, e três conceitos de demonstração que mostram a nossa forma de trabalhar. Os seus projetos vão ocupar este lugar.</p>
+      </header>
+
+      <div class="work__grid" data-stagger data-spotlight-group>
+        <article class="card work__card work__card--real" data-tilt="2" data-cursor="Abrir" data-i18n-attr="data-cursor:work.cursor">
+          <div class="work__screen" aria-hidden="true">
+            <div class="work__bar"><i></i><i></i><i></i><span>dyrostudios.com</span></div>
+            <div class="work__shots"><img class="work__shot" src="/assets/img/work-studios.webp" alt="Aperçu du site dyrostudios.com" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-studios-b.webp" alt="" width="960" height="600" loading="lazy"></div>
+          </div>
+          <div class="work__meta">
+            <div class="work__top"><h3>DYRO STUDIOS</h3><span class="work__badge work__badge--live" data-i18n="work.live">Online</span></div>
+            <p class="work__tags" data-i18n="work.r.tags">Home staging virtual · FR · DE · EN</p>
+            <p class="work__desc" data-i18n="work.r.desc">O site do estúdio de home staging virtual do grupo: preços visíveis, antes / depois interativo, formulário de orçamento com foto, em três línguas.</p>
+            <p class="work__note" data-i18n="work.r.note">Projeto real, criado e mantido pela DYRO WEB</p>
+            <a class="work__link" href="https://dyrostudios.com/" target="_blank" rel="noopener"><span data-i18n="work.visit">Ver o site</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card work__card work--resto" data-tilt="4" data-cursor="Abrir" data-i18n-attr="data-cursor:work.cursor">
+          <div class="work__screen" aria-hidden="true">
+            <div class="work__bar"><i></i><i></i><i></i><span>votre-restaurant.lu</span></div>
+            <div class="work__shots"><img class="work__shot" src="/assets/img/work-restaurant.webp" alt="Aperçu du site de démonstration du restaurant" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-restaurant-b.webp" alt="" width="960" height="600" loading="lazy"></div>
+          </div>
+          <div class="work__meta">
+            <div class="work__top"><h3 data-i18n="work.1.title">Restaurante</h3><span class="work__badge" data-i18n="work.badge">Conceito</span></div>
+            <p class="work__tags" data-i18n="work.1.tags">Reservas online · FR · DE · PT</p>
+            <p class="work__note" data-i18n="work.note">Projeto de demonstração, não é um cliente</p>
+            <a class="work__link" href="/demos/restaurant/" target="_blank" rel="noopener"><span data-i18n="work.view">Ver a demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card work__card work--build" data-tilt="4" data-cursor="Abrir" data-i18n-attr="data-cursor:work.cursor">
+          <div class="work__screen" aria-hidden="true">
+            <div class="work__bar"><i></i><i></i><i></i><span>votre-renovation.lu</span></div>
+            <div class="work__shots"><img class="work__shot" src="/assets/img/work-renovation.webp" alt="Aperçu du site de démonstration de rénovation" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-renovation-b.webp" alt="" width="960" height="600" loading="lazy"></div>
+          </div>
+          <div class="work__meta">
+            <div class="work__top"><h3 data-i18n="work.2.title">Construção e obras</h3><span class="work__badge" data-i18n="work.badge">Conceito</span></div>
+            <p class="work__tags" data-i18n="work.2.tags">Pedidos de orçamento · SEO local · FR · DE</p>
+            <p class="work__note" data-i18n="work.note">Projeto de demonstração, não é um cliente</p>
+            <a class="work__link" href="/demos/renovation/" target="_blank" rel="noopener"><span data-i18n="work.view">Ver a demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card work__card work--immo" data-tilt="4" data-cursor="Abrir" data-i18n-attr="data-cursor:work.cursor">
+          <div class="work__screen" aria-hidden="true">
+            <div class="work__bar"><i></i><i></i><i></i><span>votre-agence.lu</span></div>
+            <div class="work__shots"><img class="work__shot" src="/assets/img/work-immobilier.webp" alt="Aperçu du site de démonstration immobilier" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-immobilier-b.webp" alt="" width="960" height="600" loading="lazy"></div>
+          </div>
+          <div class="work__meta">
+            <div class="work__top"><h3 data-i18n="work.3.title">Agência imobiliária</h3><span class="work__badge" data-i18n="work.badge">Conceito</span></div>
+            <p class="work__tags" data-i18n="work.3.tags">Anúncios · FR · DE · EN · LU</p>
+            <p class="work__note" data-i18n="work.note">Projeto de demonstração, não é um cliente</p>
+            <a class="work__link" href="/demos/immobilier/" target="_blank" rel="noopener"><span data-i18n="work.view">Ver a demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTHODE (défilement horizontal) -->
   <section class="section why" id="pourquoi" aria-labelledby="why-title">
     <div class="container">
       <header class="section__head">
@@ -664,72 +732,6 @@
   </section>
 
   <!-- RÉALISATIONS : concepts de démonstration, clairement signalés comme tels -->
-  <section class="section work" id="realisations" aria-labelledby="work-title">
-    <div class="container">
-      <header class="section__head">
-        <p class="eyebrow" data-reveal data-i18n="work.eyebrow">Trabalhos</p>
-        <h2 class="section__title" id="work-title" data-split data-i18n="work.title">Como o seu site poderia ser.</h2>
-        <p class="section__lead" data-reveal data-i18n="work.lead">Um site real, online, e três conceitos de demonstração que mostram a nossa forma de trabalhar. Os seus projetos vão ocupar este lugar.</p>
-      </header>
-
-      <div class="work__grid" data-stagger data-spotlight-group>
-        <article class="card work__card work__card--real" data-tilt="2" data-cursor="Abrir" data-i18n-attr="data-cursor:work.cursor">
-          <div class="work__screen" aria-hidden="true">
-            <div class="work__bar"><i></i><i></i><i></i><span>dyrostudios.com</span></div>
-            <div class="work__shots"><img class="work__shot" src="/assets/img/work-studios.webp" alt="Aperçu du site dyrostudios.com" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-studios-b.webp" alt="" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="work__meta">
-            <div class="work__top"><h3>DYRO STUDIOS</h3><span class="work__badge work__badge--live" data-i18n="work.live">Online</span></div>
-            <p class="work__tags" data-i18n="work.r.tags">Home staging virtual · FR · DE · EN</p>
-            <p class="work__desc" data-i18n="work.r.desc">O site do estúdio de home staging virtual do grupo: preços visíveis, antes / depois interativo, formulário de orçamento com foto, em três línguas.</p>
-            <p class="work__note" data-i18n="work.r.note">Projeto real, criado e mantido pela DYRO WEB</p>
-            <a class="work__link" href="https://dyrostudios.com/" target="_blank" rel="noopener"><span data-i18n="work.visit">Ver o site</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card work__card work--resto" data-tilt="4" data-cursor="Abrir" data-i18n-attr="data-cursor:work.cursor">
-          <div class="work__screen" aria-hidden="true">
-            <div class="work__bar"><i></i><i></i><i></i><span>votre-restaurant.lu</span></div>
-            <div class="work__shots"><img class="work__shot" src="/assets/img/work-restaurant.webp" alt="Aperçu du site de démonstration du restaurant" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-restaurant-b.webp" alt="" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="work__meta">
-            <div class="work__top"><h3 data-i18n="work.1.title">Restaurante</h3><span class="work__badge" data-i18n="work.badge">Conceito</span></div>
-            <p class="work__tags" data-i18n="work.1.tags">Reservas online · FR · DE · PT</p>
-            <p class="work__note" data-i18n="work.note">Projeto de demonstração, não é um cliente</p>
-            <a class="work__link" href="/demos/restaurant/" target="_blank" rel="noopener"><span data-i18n="work.view">Ver a demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card work__card work--build" data-tilt="4" data-cursor="Abrir" data-i18n-attr="data-cursor:work.cursor">
-          <div class="work__screen" aria-hidden="true">
-            <div class="work__bar"><i></i><i></i><i></i><span>votre-renovation.lu</span></div>
-            <div class="work__shots"><img class="work__shot" src="/assets/img/work-renovation.webp" alt="Aperçu du site de démonstration de rénovation" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-renovation-b.webp" alt="" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="work__meta">
-            <div class="work__top"><h3 data-i18n="work.2.title">Construção e obras</h3><span class="work__badge" data-i18n="work.badge">Conceito</span></div>
-            <p class="work__tags" data-i18n="work.2.tags">Pedidos de orçamento · SEO local · FR · DE</p>
-            <p class="work__note" data-i18n="work.note">Projeto de demonstração, não é um cliente</p>
-            <a class="work__link" href="/demos/renovation/" target="_blank" rel="noopener"><span data-i18n="work.view">Ver a demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card work__card work--immo" data-tilt="4" data-cursor="Abrir" data-i18n-attr="data-cursor:work.cursor">
-          <div class="work__screen" aria-hidden="true">
-            <div class="work__bar"><i></i><i></i><i></i><span>votre-agence.lu</span></div>
-            <div class="work__shots"><img class="work__shot" src="/assets/img/work-immobilier.webp" alt="Aperçu du site de démonstration immobilier" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-immobilier-b.webp" alt="" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="work__meta">
-            <div class="work__top"><h3 data-i18n="work.3.title">Agência imobiliária</h3><span class="work__badge" data-i18n="work.badge">Conceito</span></div>
-            <p class="work__tags" data-i18n="work.3.tags">Anúncios · FR · DE · EN · LU</p>
-            <p class="work__note" data-i18n="work.note">Projeto de demonstração, não é um cliente</p>
-            <a class="work__link" href="/demos/immobilier/" target="_blank" rel="noopener"><span data-i18n="work.view">Ver a demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- MÉTHODE (défilement horizontal) -->
   <section class="process" id="methode" aria-labelledby="process-title" data-process>
     <div class="process__sticky">
       <div class="container process__head">
@@ -822,7 +824,7 @@
             <li data-i18n="pk.2.l4">Marcação de reuniões online</li>
             <li data-i18n="price.l.form">Formulário de contacto</li>
             <li data-i18n="price.l.rev">2 rondas de correções</li>
-            <li data-i18n="pk.l.gift">3 meses de manutenção oferecidos</li>
+            <li data-i18n="pk.l.gift">3 meses de manutenção Pro oferecidos, depois à sua escolha</li>
           </ul>
           <a href="/pt/devis.html#pro" class="btn btn--chrome price__btn" data-magnetic="0.2"><span data-i18n="cta.quote">Pedir orçamento</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </article>
@@ -842,7 +844,7 @@
             <li data-i18n="pk.3.l5">Visuais criados por IA com a Dyro Studios</li>
             <li data-i18n="pk.3.l6">Lançamento: 3 publicações e 1 Reel (sem orçamento publicitário)</li>
             <li data-i18n="price.l.rev">2 rondas de correções</li>
-            <li data-i18n="pk.l.gift">3 meses de manutenção oferecidos</li>
+            <li data-i18n="pk.l.gift">3 meses de manutenção Pro oferecidos, depois à sua escolha</li>
           </ul>
           <a href="/pt/devis.html#premium" class="btn btn--ghost price__btn"><span data-i18n="cta.quote">Pedir orçamento</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </article>
@@ -862,7 +864,7 @@
         <div class="extra">
           <span class="extra__label" data-i18n="price.x2.label">Manutenção e alojamento</span>
           <span class="extra__val" data-i18n="price.x2.val">49 · 99 · 199 € + IVA / mês</span>
-          <span class="extra__note" data-i18n="price.x2.note">Essentiel, Pro, Croissance · 30 min a 5 h de alterações por mês · compromisso de 12 meses · 3 meses oferecidos com os Packs</span>
+          <span class="extra__note" data-i18n="price.x2.note">Essentiel, Pro, Croissance · 30 min a 5 h de alterações por mês · compromisso de 12 meses · com os Packs: 3 meses de Pro oferecidos, depois à sua escolha</span>
         </div>
       </div>
 
@@ -901,7 +903,7 @@
         </div>
         <div class="faq__item">
           <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span data-i18n="faq.q6">E depois do lançamento?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
-          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p data-i18n="faq.a6">Três fórmulas, com um compromisso de 12 meses. Todas incluem alojamento, atualizações técnicas e de segurança, cópias de segurança, vigilância do site e correção de avarias. Essentiel (49 € + IVA / mês) acrescenta 30 minutos de alterações por mês: textos, fotos, horários. Pro (99 € + IVA / mês) passa a 2 horas e acrescenta o acompanhamento das suas posições no Google. Croissance (199 € + IVA / mês) oferece 5 horas por mês, o acompanhamento no Google e uma nova página ou um artigo por trimestre. Com os Packs Pro e Croissance, os 3 primeiros meses são oferecidos.</p></div></div>
+          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p data-i18n="faq.a6">Três fórmulas, com um compromisso de 12 meses. Todas incluem alojamento, atualizações técnicas e de segurança, cópias de segurança, vigilância do site e correção de avarias. Essentiel (49 € + IVA / mês) acrescenta 30 minutos de alterações por mês: textos, fotos, horários. Pro (99 € + IVA / mês) passa a 2 horas e acrescenta o acompanhamento das suas posições no Google. Croissance (199 € + IVA / mês) oferece 5 horas por mês, o acompanhamento no Google e uma nova página ou um artigo por trimestre. Com os Packs Pro e Croissance, a fórmula Pro é oferecida durante 3 meses. Depois, nada começa automaticamente: escolhe uma fórmula, com um compromisso de 12 meses, ou termina e recebe os ficheiros e os acessos do seu site, sem custos.</p></div></div>
         </div>
         <div class="faq__item">
           <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7"><span data-i18n="faq.q7">Porque mostram os vossos preços?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
@@ -1047,6 +1049,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=23" defer></script>
+<script src="/assets/js/main.js?v=24" defer></script>
 </body>
 </html>

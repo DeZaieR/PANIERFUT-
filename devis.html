@@ -29,8 +29,8 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=23">
-<link rel="stylesheet" href="assets/css/style.css?v=23">
+<link rel="stylesheet" href="assets/css/fonts.css?v=24">
+<link rel="stylesheet" href="assets/css/style.css?v=24">
 <!-- analytics:start -->
 <!-- Mesure d'audience maison, sans cookies : code en bas de assets/js/main.js, serveur dans api/_stats.php.
      Tableau de bord : https://dyrostudios.com/stats/ (les deux sites). -->
@@ -55,7 +55,7 @@
     if (lang !== 'fr' && !window.DYRO_I18N) {
       if (lang !== page) r.classList.add('i18n-wait');
       var el = document.createElement('script');
-      el.src = 'assets/js/i18n.js?v=23';
+      el.src = 'assets/js/i18n.js?v=24';
       el.id = 'dyro-i18n';
       document.head.appendChild(el);
       setTimeout(function () { r.classList.remove('i18n-wait'); }, 3000);
@@ -105,6 +105,7 @@
     <nav class="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.aria">
       <span class="nav__pill" aria-hidden="true"></span>
       <a href="./#services" class="nav__link" data-roll data-i18n="nav.services">Services</a>
+      <a href="#realisations" class="nav__link" data-roll data-i18n="nav.work">Réalisations</a>
       <a href="./#pourquoi" class="nav__link" data-roll data-i18n="nav.why">Pourquoi nous</a>
       <a href="./#methode" class="nav__link" data-roll data-i18n="nav.method">Méthode</a>
       <a href="./#offres" class="nav__link" data-roll data-i18n="nav.offers">Offres</a>
@@ -138,12 +139,13 @@
 <div class="menu" id="menu" hidden>
   <nav class="container menu__inner" aria-label="Menu mobile" data-i18n-attr="aria-label:menu.aria">
     <a href="./#services" class="menu__link" style="--i:0" data-i18n="nav.services">Services</a>
-    <a href="./#pourquoi" class="menu__link" style="--i:1" data-i18n="nav.why">Pourquoi nous</a>
-    <a href="./#methode" class="menu__link" style="--i:2" data-i18n="nav.method">Méthode</a>
-    <a href="./#offres" class="menu__link" style="--i:3" data-i18n="nav.offers">Offres</a>
-    <a href="./#faq" class="menu__link" style="--i:4" data-i18n="nav.faq">FAQ</a>
-    <a href="./#contact" class="menu__link" style="--i:5" data-i18n="nav.contact">Contact</a>
-    <div class="menu__langs" role="group" aria-label="Langue" data-i18n-attr="aria-label:lang.label" style="--i:6">
+    <a href="#realisations" class="menu__link" style="--i:1" data-i18n="nav.work">Réalisations</a>
+    <a href="./#pourquoi" class="menu__link" style="--i:2" data-i18n="nav.why">Pourquoi nous</a>
+    <a href="./#methode" class="menu__link" style="--i:3" data-i18n="nav.method">Méthode</a>
+    <a href="./#offres" class="menu__link" style="--i:4" data-i18n="nav.offers">Offres</a>
+    <a href="./#faq" class="menu__link" style="--i:5" data-i18n="nav.faq">FAQ</a>
+    <a href="./#contact" class="menu__link" style="--i:6" data-i18n="nav.contact">Contact</a>
+    <div class="menu__langs" role="group" aria-label="Langue" data-i18n-attr="aria-label:lang.label" style="--i:7">
       <button type="button" data-set-lang="fr" lang="fr" aria-current="true">FR</button>
       <button type="button" data-set-lang="de" lang="de" aria-current="false">DE</button>
       <button type="button" data-set-lang="en" lang="en" aria-current="false">EN</button>
@@ -404,7 +406,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=23" defer></script>
-<script src="assets/js/devis.js?v=23" defer></script>
+<script src="assets/js/main.js?v=24" defer></script>
+<script src="assets/js/devis.js?v=24" defer></script>
 </body>
 </html>

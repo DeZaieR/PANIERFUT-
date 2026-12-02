@@ -81,6 +81,13 @@
       });
     };
 
+    // Les langues incluses dans la formule sont cochées d'office (le visiteur peut en ajouter ou en retirer)
+    const checkIncluded = (type) => {
+      const plan = PLANS[type];
+      if (!plan || !plan.incl) return;
+      $$('input[name="langs"]', form).forEach((inp) => { if (plan.incl.includes(inp.value)) inp.checked = true; });
+    };
+
     /* ---------- Lecture du formulaire ---------- */
     const read = () => {
       const fd = new FormData(form);
@@ -124,12 +131,13 @@
     let shown = { min: 0, max: 0 };
     let tweenId = 0;
 
+    let animate = false; // pas d'animation au premier affichage : le prix exact est lisible tout de suite
     function tweenRange(plan) {
       const from = { ...shown };
       const to = { min: plan.min, max: plan.max == null ? plan.min : plan.max };
       const id = ++tweenId;
       const t0 = performance.now();
-      const dur = reduce ? 0 : 650;
+      const dur = reduce || !animate || document.hidden ? 0 : 650;
       const step_ = (t) => {
         if (id !== tweenId) return;
         const p = dur ? Math.min(1, (t - t0) / dur) : 1;
@@ -139,6 +147,7 @@
         if (p < 1) requestAnimationFrame(step_);
         else { shown = to; sumRange.textContent = rangeText(plan.min, plan.max); }
       };
+      if (!dur) { shown = to; sumRange.textContent = rangeText(plan.min, plan.max); return; }
       requestAnimationFrame(step_);
     }
 
@@ -248,6 +257,7 @@
     });
 
     form.addEventListener('change', (e) => {
+      if (e.target.name === 'type') checkIncluded(e.target.value);
       syncChecks();
       render();
       if (e.target.name === 'type') {
@@ -357,9 +367,11 @@
     if (PLANS[pre]) {
       const r = $(`input[name="type"][value="${pre}"]`, form);
       if (r) r.checked = true;
+      checkIncluded(pre);
     }
     syncChecks();
     render();
+    animate = true;
     show(PLANS[pre] ? 2 : 1, false, false);
     D.onLang(() => { render(); });
   }

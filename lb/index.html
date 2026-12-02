@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=6">
-<link rel="stylesheet" href="/assets/css/style.css?v=23">
+<link rel="stylesheet" href="/assets/css/style.css?v=24">
 <!-- analytics:start -->
 <!-- Mesure d'audience maison, sans cookies : code en bas de assets/js/main.js, serveur dans api/_stats.php.
      Tableau de bord : https://dyrostudios.com/stats/ (les deux sites). -->
@@ -58,7 +58,7 @@
     if (lang !== 'fr' && !window.DYRO_I18N) {
       if (lang !== page) r.classList.add('i18n-wait');
       var el = document.createElement('script');
-      el.src = '/assets/js/i18n.js?v=23';
+      el.src = '/assets/js/i18n.js?v=24';
       el.id = 'dyro-i18n';
       document.head.appendChild(el);
       setTimeout(function () { r.classList.remove('i18n-wait'); }, 3000);
@@ -216,7 +216,7 @@
    "name": "An nom Launch?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Dräi Formulen, mat engem Engagement vun 12 Méint. All enthalen Hosting, technesch a Sécherheetsupdates, Backupen, Iwwerwaachung vun der Websäit an d’Behiewe vu Pannen. Essentiel (49 € ouni TVA / Mount) bréngt 30 Minutten Ännerungen pro Mount derbäi: Texter, Fotoen, Ouverturen. Pro (99 € ouni TVA / Mount) geet op 2 Stonnen a bréngt d’Suivi vun Äre Google-Positiounen derbäi. Croissance (199 € ouni TVA / Mount) bitt 5 Stonnen de Mount, d’Google-Suivi an eng nei Säit oder en Artikel pro Trimester. Mam Pack Pro an dem Pack Croissance sinn déi éischt 3 Méint gratis."
+    "text": "Dräi Formulen, mat engem Engagement vun 12 Méint. All enthalen Hosting, technesch a Sécherheetsupdates, Backupen, Iwwerwaachung vun der Websäit an d’Behiewe vu Pannen. Essentiel (49 € ouni TVA / Mount) bréngt 30 Minutten Ännerungen pro Mount derbäi: Texter, Fotoen, Ouverturen. Pro (99 € ouni TVA / Mount) geet op 2 Stonnen a bréngt d’Suivi vun Äre Google-Positiounen derbäi. Croissance (199 € ouni TVA / Mount) bitt 5 Stonnen de Mount, d’Google-Suivi an eng nei Säit oder en Artikel pro Trimester. Mam Pack Pro an dem Pack Croissance ass d’Formule Pro 3 Méint gratis. Duerno fänkt näischt automatesch un: Dir wielt eng Formule mat engem Engagement vun 12 Méint, oder Dir hält op a kritt d’Fichieren an d’Accèse vun Ärer Websäit gratis."
    }
   },
   {
@@ -307,6 +307,7 @@
     <nav class="nav" aria-label="Haaptnavigatioun" data-i18n-attr="aria-label:nav.aria">
       <span class="nav__pill" aria-hidden="true"></span>
       <a href="#services" class="nav__link" data-roll data-i18n="nav.services">Servicer</a>
+      <a href="#realisations" class="nav__link" data-roll data-i18n="nav.work">Referenzen</a>
       <a href="#pourquoi" class="nav__link" data-roll data-i18n="nav.why">Firwat mir</a>
       <a href="#methode" class="nav__link" data-roll data-i18n="nav.method">Method</a>
       <a href="#offres" class="nav__link" data-roll data-i18n="nav.offers">Präisser</a>
@@ -344,12 +345,13 @@
 <div class="menu" id="menu" hidden>
   <nav class="container menu__inner" aria-label="Mobilt Menü" data-i18n-attr="aria-label:menu.aria">
     <a href="#services" class="menu__link" style="--i:0" data-i18n="nav.services">Servicer</a>
-    <a href="#pourquoi" class="menu__link" style="--i:1" data-i18n="nav.why">Firwat mir</a>
-    <a href="#methode" class="menu__link" style="--i:2" data-i18n="nav.method">Method</a>
-    <a href="#offres" class="menu__link" style="--i:3" data-i18n="nav.offers">Präisser</a>
-    <a href="#faq" class="menu__link" style="--i:4" data-i18n="nav.faq">FAQ</a>
-    <a href="#contact" class="menu__link" style="--i:5" data-i18n="nav.contact">Kontakt</a>
-    <div class="menu__langs" role="group" aria-label="Sprooch" data-i18n-attr="aria-label:lang.label" style="--i:6">
+    <a href="#realisations" class="menu__link" style="--i:1" data-i18n="nav.work">Referenzen</a>
+    <a href="#pourquoi" class="menu__link" style="--i:2" data-i18n="nav.why">Firwat mir</a>
+    <a href="#methode" class="menu__link" style="--i:3" data-i18n="nav.method">Method</a>
+    <a href="#offres" class="menu__link" style="--i:4" data-i18n="nav.offers">Präisser</a>
+    <a href="#faq" class="menu__link" style="--i:5" data-i18n="nav.faq">FAQ</a>
+    <a href="#contact" class="menu__link" style="--i:6" data-i18n="nav.contact">Kontakt</a>
+    <div class="menu__langs" role="group" aria-label="Sprooch" data-i18n-attr="aria-label:lang.label" style="--i:7">
       <button type="button" data-set-lang="fr" lang="fr" aria-current="true">FR</button>
       <button type="button" data-set-lang="de" lang="de" aria-current="false">DE</button>
       <button type="button" data-set-lang="en" lang="en" aria-current="false">EN</button>
@@ -553,6 +555,72 @@
   </section>
 
   <!-- POURQUOI (bento) -->
+  <section class="section work" id="realisations" aria-labelledby="work-title">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal data-i18n="work.eyebrow">Referenzen</p>
+        <h2 class="section__title" id="work-title" data-split data-i18n="work.title">Esou kéint Är Websäit ausgesinn.</h2>
+        <p class="section__lead" data-reveal data-i18n="work.lead">Eng richteg Websäit, online, an dräi Demo-Konzepter, déi weisen, wéi mir schaffen. Är Projeten huelen hei hir Plaz an.</p>
+      </header>
+
+      <div class="work__grid" data-stagger data-spotlight-group>
+        <article class="card work__card work__card--real" data-tilt="2" data-cursor="Opmaachen" data-i18n-attr="data-cursor:work.cursor">
+          <div class="work__screen" aria-hidden="true">
+            <div class="work__bar"><i></i><i></i><i></i><span>dyrostudios.com</span></div>
+            <div class="work__shots"><img class="work__shot" src="/assets/img/work-studios.webp" alt="Aperçu du site dyrostudios.com" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-studios-b.webp" alt="" width="960" height="600" loading="lazy"></div>
+          </div>
+          <div class="work__meta">
+            <div class="work__top"><h3>DYRO STUDIOS</h3><span class="work__badge work__badge--live" data-i18n="work.live">Online</span></div>
+            <p class="work__tags" data-i18n="work.r.tags">Virtuellt Home Staging · FR · DE · EN</p>
+            <p class="work__desc" data-i18n="work.r.desc">D’Websäit vun eisem Schwësterstudio fir virtuellt Home Staging: Präisser kloer ugewisen, interaktiivt Virdrun / Duerno, Offer-Formulaire mat Foto, an dräi Sproochen.</p>
+            <p class="work__note" data-i18n="work.r.note">Richtege Projet, vun DYRO WEB entwéckelt a betreit</p>
+            <a class="work__link" href="https://dyrostudios.com/" target="_blank" rel="noopener"><span data-i18n="work.visit">Websäit kucken</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card work__card work--resto" data-tilt="4" data-cursor="Opmaachen" data-i18n-attr="data-cursor:work.cursor">
+          <div class="work__screen" aria-hidden="true">
+            <div class="work__bar"><i></i><i></i><i></i><span>votre-restaurant.lu</span></div>
+            <div class="work__shots"><img class="work__shot" src="/assets/img/work-restaurant.webp" alt="Aperçu du site de démonstration du restaurant" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-restaurant-b.webp" alt="" width="960" height="600" loading="lazy"></div>
+          </div>
+          <div class="work__meta">
+            <div class="work__top"><h3 data-i18n="work.1.title">Restaurant</h3><span class="work__badge" data-i18n="work.badge">Konzept</span></div>
+            <p class="work__tags" data-i18n="work.1.tags">Online-Reservatioun · FR · DE · PT</p>
+            <p class="work__note" data-i18n="work.note">Demo-Projet, kee Client</p>
+            <a class="work__link" href="/demos/restaurant/" target="_blank" rel="noopener"><span data-i18n="work.view">Demo kucken</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card work__card work--build" data-tilt="4" data-cursor="Opmaachen" data-i18n-attr="data-cursor:work.cursor">
+          <div class="work__screen" aria-hidden="true">
+            <div class="work__bar"><i></i><i></i><i></i><span>votre-renovation.lu</span></div>
+            <div class="work__shots"><img class="work__shot" src="/assets/img/work-renovation.webp" alt="Aperçu du site de démonstration de rénovation" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-renovation-b.webp" alt="" width="960" height="600" loading="lazy"></div>
+          </div>
+          <div class="work__meta">
+            <div class="work__top"><h3 data-i18n="work.2.title">Handwierksbetrib</h3><span class="work__badge" data-i18n="work.badge">Konzept</span></div>
+            <p class="work__tags" data-i18n="work.2.tags">Offer-Ufroen · Lokale SEO · FR · DE</p>
+            <p class="work__note" data-i18n="work.note">Demo-Projet, kee Client</p>
+            <a class="work__link" href="/demos/renovation/" target="_blank" rel="noopener"><span data-i18n="work.view">Demo kucken</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card work__card work--immo" data-tilt="4" data-cursor="Opmaachen" data-i18n-attr="data-cursor:work.cursor">
+          <div class="work__screen" aria-hidden="true">
+            <div class="work__bar"><i></i><i></i><i></i><span>votre-agence.lu</span></div>
+            <div class="work__shots"><img class="work__shot" src="/assets/img/work-immobilier.webp" alt="Aperçu du site de démonstration immobilier" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-immobilier-b.webp" alt="" width="960" height="600" loading="lazy"></div>
+          </div>
+          <div class="work__meta">
+            <div class="work__top"><h3 data-i18n="work.3.title">Immobilienagence</h3><span class="work__badge" data-i18n="work.badge">Konzept</span></div>
+            <p class="work__tags" data-i18n="work.3.tags">Annoncen · FR · DE · EN · LU</p>
+            <p class="work__note" data-i18n="work.note">Demo-Projet, kee Client</p>
+            <a class="work__link" href="/demos/immobilier/" target="_blank" rel="noopener"><span data-i18n="work.view">Demo kucken</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTHODE (défilement horizontal) -->
   <section class="section why" id="pourquoi" aria-labelledby="why-title">
     <div class="container">
       <header class="section__head">
@@ -664,72 +732,6 @@
   </section>
 
   <!-- RÉALISATIONS : concepts de démonstration, clairement signalés comme tels -->
-  <section class="section work" id="realisations" aria-labelledby="work-title">
-    <div class="container">
-      <header class="section__head">
-        <p class="eyebrow" data-reveal data-i18n="work.eyebrow">Referenzen</p>
-        <h2 class="section__title" id="work-title" data-split data-i18n="work.title">Esou kéint Är Websäit ausgesinn.</h2>
-        <p class="section__lead" data-reveal data-i18n="work.lead">Eng richteg Websäit, online, an dräi Demo-Konzepter, déi weisen, wéi mir schaffen. Är Projeten huelen hei hir Plaz an.</p>
-      </header>
-
-      <div class="work__grid" data-stagger data-spotlight-group>
-        <article class="card work__card work__card--real" data-tilt="2" data-cursor="Opmaachen" data-i18n-attr="data-cursor:work.cursor">
-          <div class="work__screen" aria-hidden="true">
-            <div class="work__bar"><i></i><i></i><i></i><span>dyrostudios.com</span></div>
-            <div class="work__shots"><img class="work__shot" src="/assets/img/work-studios.webp" alt="Aperçu du site dyrostudios.com" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-studios-b.webp" alt="" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="work__meta">
-            <div class="work__top"><h3>DYRO STUDIOS</h3><span class="work__badge work__badge--live" data-i18n="work.live">Online</span></div>
-            <p class="work__tags" data-i18n="work.r.tags">Virtuellt Home Staging · FR · DE · EN</p>
-            <p class="work__desc" data-i18n="work.r.desc">D’Websäit vun eisem Schwësterstudio fir virtuellt Home Staging: Präisser kloer ugewisen, interaktiivt Virdrun / Duerno, Offer-Formulaire mat Foto, an dräi Sproochen.</p>
-            <p class="work__note" data-i18n="work.r.note">Richtege Projet, vun DYRO WEB entwéckelt a betreit</p>
-            <a class="work__link" href="https://dyrostudios.com/" target="_blank" rel="noopener"><span data-i18n="work.visit">Websäit kucken</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card work__card work--resto" data-tilt="4" data-cursor="Opmaachen" data-i18n-attr="data-cursor:work.cursor">
-          <div class="work__screen" aria-hidden="true">
-            <div class="work__bar"><i></i><i></i><i></i><span>votre-restaurant.lu</span></div>
-            <div class="work__shots"><img class="work__shot" src="/assets/img/work-restaurant.webp" alt="Aperçu du site de démonstration du restaurant" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-restaurant-b.webp" alt="" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="work__meta">
-            <div class="work__top"><h3 data-i18n="work.1.title">Restaurant</h3><span class="work__badge" data-i18n="work.badge">Konzept</span></div>
-            <p class="work__tags" data-i18n="work.1.tags">Online-Reservatioun · FR · DE · PT</p>
-            <p class="work__note" data-i18n="work.note">Demo-Projet, kee Client</p>
-            <a class="work__link" href="/demos/restaurant/" target="_blank" rel="noopener"><span data-i18n="work.view">Demo kucken</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card work__card work--build" data-tilt="4" data-cursor="Opmaachen" data-i18n-attr="data-cursor:work.cursor">
-          <div class="work__screen" aria-hidden="true">
-            <div class="work__bar"><i></i><i></i><i></i><span>votre-renovation.lu</span></div>
-            <div class="work__shots"><img class="work__shot" src="/assets/img/work-renovation.webp" alt="Aperçu du site de démonstration de rénovation" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-renovation-b.webp" alt="" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="work__meta">
-            <div class="work__top"><h3 data-i18n="work.2.title">Handwierksbetrib</h3><span class="work__badge" data-i18n="work.badge">Konzept</span></div>
-            <p class="work__tags" data-i18n="work.2.tags">Offer-Ufroen · Lokale SEO · FR · DE</p>
-            <p class="work__note" data-i18n="work.note">Demo-Projet, kee Client</p>
-            <a class="work__link" href="/demos/renovation/" target="_blank" rel="noopener"><span data-i18n="work.view">Demo kucken</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card work__card work--immo" data-tilt="4" data-cursor="Opmaachen" data-i18n-attr="data-cursor:work.cursor">
-          <div class="work__screen" aria-hidden="true">
-            <div class="work__bar"><i></i><i></i><i></i><span>votre-agence.lu</span></div>
-            <div class="work__shots"><img class="work__shot" src="/assets/img/work-immobilier.webp" alt="Aperçu du site de démonstration immobilier" width="960" height="600" loading="lazy"><img class="work__shot work__shot--b" src="/assets/img/work-immobilier-b.webp" alt="" width="960" height="600" loading="lazy"></div>
-          </div>
-          <div class="work__meta">
-            <div class="work__top"><h3 data-i18n="work.3.title">Immobilienagence</h3><span class="work__badge" data-i18n="work.badge">Konzept</span></div>
-            <p class="work__tags" data-i18n="work.3.tags">Annoncen · FR · DE · EN · LU</p>
-            <p class="work__note" data-i18n="work.note">Demo-Projet, kee Client</p>
-            <a class="work__link" href="/demos/immobilier/" target="_blank" rel="noopener"><span data-i18n="work.view">Demo kucken</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- MÉTHODE (défilement horizontal) -->
   <section class="process" id="methode" aria-labelledby="process-title" data-process>
     <div class="process__sticky">
       <div class="container process__head">
@@ -822,7 +824,7 @@
             <li data-i18n="pk.2.l4">Online-Rendez-vous</li>
             <li data-i18n="price.l.form">Kontaktformulaire</li>
             <li data-i18n="price.l.rev">2 Korrekturronnen</li>
-            <li data-i18n="pk.l.gift">3 Méint Maintenance gratis</li>
+            <li data-i18n="pk.l.gift">3 Méint Maintenance Pro gratis, duerno no Wiel</li>
           </ul>
           <a href="/lb/devis.html#pro" class="btn btn--chrome price__btn" data-magnetic="0.2"><span data-i18n="cta.quote">Offer ufroen</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </article>
@@ -842,7 +844,7 @@
             <li data-i18n="pk.3.l5">KI-Visuellen vun Dyro Studios</li>
             <li data-i18n="pk.3.l6">Lancement: 3 Posts an 1 Reel (ouni Reklammebudget)</li>
             <li data-i18n="price.l.rev">2 Korrekturronnen</li>
-            <li data-i18n="pk.l.gift">3 Méint Maintenance gratis</li>
+            <li data-i18n="pk.l.gift">3 Méint Maintenance Pro gratis, duerno no Wiel</li>
           </ul>
           <a href="/lb/devis.html#premium" class="btn btn--ghost price__btn"><span data-i18n="cta.quote">Offer ufroen</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </article>
@@ -862,7 +864,7 @@
         <div class="extra">
           <span class="extra__label" data-i18n="price.x2.label">Ënnerhalt &amp; Hosting</span>
           <span class="extra__val" data-i18n="price.x2.val">49 · 99 · 199 € ouni TVA / Mount</span>
-          <span class="extra__note" data-i18n="price.x2.note">Essentiel, Pro, Croissance · 30 Min. bis 5 Stonnen Ännerunge pro Mount · 12 Méint Engagement · 3 Méint gratis mat de Paken</span>
+          <span class="extra__note" data-i18n="price.x2.note">Essentiel, Pro, Croissance · 30 Min. bis 5 Stonnen Ännerunge pro Mount · 12 Méint Engagement · mat de Paken: 3 Méint Pro gratis, duerno no Wiel</span>
         </div>
       </div>
 
@@ -901,7 +903,7 @@
         </div>
         <div class="faq__item">
           <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span data-i18n="faq.q6">An nom Launch?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
-          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p data-i18n="faq.a6">Dräi Formulen, mat engem Engagement vun 12 Méint. All enthalen Hosting, technesch a Sécherheetsupdates, Backupen, Iwwerwaachung vun der Websäit an d’Behiewe vu Pannen. Essentiel (49 € ouni TVA / Mount) bréngt 30 Minutten Ännerungen pro Mount derbäi: Texter, Fotoen, Ouverturen. Pro (99 € ouni TVA / Mount) geet op 2 Stonnen a bréngt d’Suivi vun Äre Google-Positiounen derbäi. Croissance (199 € ouni TVA / Mount) bitt 5 Stonnen de Mount, d’Google-Suivi an eng nei Säit oder en Artikel pro Trimester. Mam Pack Pro an dem Pack Croissance sinn déi éischt 3 Méint gratis.</p></div></div>
+          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p data-i18n="faq.a6">Dräi Formulen, mat engem Engagement vun 12 Méint. All enthalen Hosting, technesch a Sécherheetsupdates, Backupen, Iwwerwaachung vun der Websäit an d’Behiewe vu Pannen. Essentiel (49 € ouni TVA / Mount) bréngt 30 Minutten Ännerungen pro Mount derbäi: Texter, Fotoen, Ouverturen. Pro (99 € ouni TVA / Mount) geet op 2 Stonnen a bréngt d’Suivi vun Äre Google-Positiounen derbäi. Croissance (199 € ouni TVA / Mount) bitt 5 Stonnen de Mount, d’Google-Suivi an eng nei Säit oder en Artikel pro Trimester. Mam Pack Pro an dem Pack Croissance ass d’Formule Pro 3 Méint gratis. Duerno fänkt näischt automatesch un: Dir wielt eng Formule mat engem Engagement vun 12 Méint, oder Dir hält op a kritt d’Fichieren an d’Accèse vun Ärer Websäit gratis.</p></div></div>
         </div>
         <div class="faq__item">
           <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7"><span data-i18n="faq.q7">Firwat weist Dir Är Präisser?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
@@ -1047,6 +1049,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=23" defer></script>
+<script src="/assets/js/main.js?v=24" defer></script>
 </body>
 </html>
