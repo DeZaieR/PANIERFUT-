@@ -3,8 +3,9 @@
    Layout : colonne centrée 1200px · hero 2 colonnes (texte | maquette 3D vivante)
    · bento · méthode en défilement horizontal · l'anneau lumineux du logo
    revient comme scène (hero, contact).
-   Grammaire couleur (test du plissement d'yeux) : 2 bases — nuit + chrome —
-   et une seule action visible par écran : le bouton chromé. Le bleu/cyan du
+   Grammaire couleur (règle 60-30-10, test du plissement d'yeux) : 2 bases —
+   nuit + chrome — et un jaune électrique réservé à l'action (boutons devis,
+   barre du bas). Une seule action jaune visible par écran. Le bleu/cyan du
    logo reste une lumière d'ambiance (anneau, traits fins, icônes), jamais
    un mot de titre, un badge plein ou un second bouton.
    ========================================================================= */
@@ -24,6 +25,10 @@
   --line: rgba(178, 200, 240, .11);
   --line-2: rgba(178, 200, 240, .2);
   --on-chrome: #05070c;
+  --act: #ffe600;          /* Jaune action : boutons devis uniquement — 16:1 sur la nuit */
+  --on-act: #0b0b00;       /* Texte sur le jaune : 16:1 */
+  --act-glow: rgba(255, 230, 0, .45);
+  --grad-act: linear-gradient(180deg, #fff59a 0%, #ffe600 48%, #f7d400 100%);
 
   --grad-volt: linear-gradient(100deg, #0060ed 0%, #0076ff 40%, #01f7ff 100%);
   --grad-chrome: linear-gradient(180deg, #ffffff 0%, #e8ecf2 46%, #b9c1ce 54%, #f1f3f7 100%);
@@ -176,22 +181,22 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .btn:hover .btn__arrow { transform: translateX(4px); }
 
 .btn--chrome {
-  color: var(--on-chrome);
-  background: var(--grad-chrome);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, .22), 0 0 0 1px rgba(255, 255, 255, .06), 0 10px 30px -10px rgba(0, 118, 255, .55);
+  color: var(--on-act);
+  background: var(--grad-act);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(0, 0, 0, .18), 0 0 0 1px rgba(255, 230, 0, .25), 0 10px 32px -10px var(--act-glow);
 }
 .btn--chrome::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .95) 47%, rgba(1, 247, 255, .35) 53%, transparent 70%);
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .85) 50%, transparent 70%);
   transform: translateX(-130%);
   transition: transform .9s var(--ease-out);
 }
 .btn--chrome:hover::after { transform: translateX(130%); }
 .btn--chrome:hover {
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, .22), 0 0 0 1px rgba(1, 247, 255, .7), 0 0 22px rgba(0, 118, 255, .7), 0 0 70px rgba(0, 118, 255, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(0, 0, 0, .18), 0 0 0 1px rgba(255, 240, 120, .9), 0 0 24px rgba(255, 230, 0, .55), 0 0 70px rgba(255, 230, 0, .25);
 }
 .btn--ghost {
   color: var(--chrome);
@@ -323,16 +328,16 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .nav__pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; background: rgba(0, 118, 255, .16); box-shadow: inset 0 0 0 1px rgba(1, 247, 255, .3); opacity: 0; transition: transform .5s var(--ease-out), width .5s var(--ease-out), opacity .3s; }
 
 .header__cta { display: flex; align-items: center; gap: 10px; }
-/* Le bouton devis reste discret tant que le bouton du hero est visible : une seule action chromée par écran. */
+/* Le bouton devis reste discret tant que le bouton du hero est visible : une seule action jaune par écran. */
 .header__quote { color: var(--chrome); border-color: var(--line-2); background: rgba(255, 255, 255, .02); }
 .header__quote:hover { border-color: rgba(1, 247, 255, .55); background: rgba(0, 118, 255, .1); }
 .is-past-hero .header__quote {
-  color: var(--on-chrome);
-  background: var(--grad-chrome);
+  color: var(--on-act);
+  background: var(--grad-act);
   border-color: transparent;
-  box-shadow: inset 0 1px 0 #fff, 0 8px 24px -10px rgba(0, 118, 255, .6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 24px -10px var(--act-glow);
 }
-.is-past-hero .header__quote:hover { box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(1, 247, 255, .7), 0 0 22px rgba(0, 118, 255, .6); }
+.is-past-hero .header__quote:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 0 0 1px rgba(255, 240, 120, .9), 0 0 22px rgba(255, 230, 0, .5); }
 
 .burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-2); position: relative; }
 .burger span { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--chrome); border-radius: 2px; transition: transform .5s var(--ease-out), top .5s var(--ease-out); }
@@ -1308,9 +1313,9 @@ main:focus { outline: none; }
 .mbar { position: fixed; z-index: 85; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 8px; padding: 7px; border-radius: 20px; border: 1px solid var(--line-2); background: rgba(3, 5, 10, .88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .95), 0 0 34px -6px rgba(0, 118, 255, .35); transition: transform .55s var(--ease-out); }
 .mbar__btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .03); font-size: 14px; font-weight: 600; color: var(--chrome); white-space: nowrap; transition: border-color .3s, color .3s, box-shadow .3s; }
 .mbar__btn svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.mbar__btn--quote { padding: 0 26px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: var(--on-chrome); background: var(--grad-chrome); border-color: transparent; box-shadow: inset 0 1px 0 #fff, 0 10px 30px -10px rgba(0, 118, 255, .75); }
-.mbar__btn--quote:hover { box-shadow: inset 0 1px 0 #fff, 0 14px 40px -8px rgba(1, 247, 255, .6); }
-/* Une seule action chromée par écran : tant que le bouton du hero est visible, celui de la barre reste en contour. */
+.mbar__btn--quote { padding: 0 26px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: var(--on-act); background: var(--grad-act); border-color: transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 10px 30px -10px var(--act-glow); }
+.mbar__btn--quote:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 14px 40px -8px rgba(255, 230, 0, .6); }
+/* Une seule action jaune par écran : tant que le bouton du hero est visible, celui de la barre reste en contour. */
 .mbar__btn--quote { transition: background-color .45s, color .45s, border-color .45s, box-shadow .45s; }
 html:not(.is-past-hero) .mbar__btn--quote { color: var(--chrome); background: rgba(255, 255, 255, .03); border-color: var(--line-2); box-shadow: none; }
 .mbar__go { transition: transform .4s var(--ease-out); }
@@ -1484,6 +1489,7 @@ body:has(.mbar) .lang-hint { bottom: calc(100px + env(safe-area-inset-bottom, 0p
   /* Boutons : halo qui suit le curseur */
   .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(120px circle at var(--bx, 50%) var(--by, 50%), rgba(1, 247, 255, .35), transparent 70%); opacity: 0; transition: opacity .35s; pointer-events: none; }
   .btn:hover::before { opacity: 1; }
+  .btn--chrome::before { background: radial-gradient(120px circle at var(--bx, 50%) var(--by, 50%), rgba(255, 255, 255, .5), transparent 70%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tilt-auto, .js .tilt-auto[data-reveal].is-in { transform: none !important; }
@@ -1637,7 +1643,7 @@ html:not([lang="fr"]) .fr-only { display: none !important; }
 .table-wrap { overflow-x: auto; }
 .callout { margin-top: 28px; padding: 22px 24px; border-radius: 16px; border: 1px solid rgba(1, 247, 255, .3); background: rgba(0, 118, 255, .08); color: var(--chrome); }
 .callout p { margin: 0; }
-.callout .btn { margin-top: 14px; text-decoration: none; color: var(--on-chrome); }
+.callout .btn { margin-top: 14px; text-decoration: none; color: var(--on-act); }
 @media (max-width: 960px) {
   .needs { grid-template-columns: minmax(0, 1fr); }
   .tfeat { grid-template-columns: minmax(0, 1fr); }
