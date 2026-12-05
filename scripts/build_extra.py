@@ -171,6 +171,25 @@ SITEMAP = []  # (chemin, {langue: chemin} ou None, priorité)
 
 
 # ---------------------------------------------------------------- Pages métier
+def blog_block(lang):
+    """Articles du blog (français) sur les pages FR : Search Console les classait « Détectée, non indexée »
+    faute de liens internes."""
+    if lang != 'fr':
+        return ''
+    cards = ''.join(f'''        <a class="card tcard" href="/blog/{o['slug']}.html" data-reveal style="--i:{i}"><span class="tcard__meta">{o['read']} min de lecture</span><h3>{esc(o['h1'])}</h3><p>{esc(o['card'])}</p><span class="tcard__go">Lire l’article →</span></a>
+''' for i, o in enumerate(B.POSTS))
+    return f'''
+  <section class="tsec">
+    <div class="container">
+      <h2 class="tsec__h" data-reveal style="font-size:clamp(22px,2.4vw,30px)">Nos conseils avant de vous lancer</h2>
+      <div class="tgrid" style="margin-top:26px" data-spotlight-group>
+{cards}      </div>
+      <p class="tnote" data-reveal><a class="banner__link" href="/blog/">Tous les conseils →</a></p>
+    </div>
+  </section>
+'''
+
+
 def build_metiers():
     alts_hub = {l: f'{pre(l)}site-internet/' for l in LANGS}
     for lang in LANGS:
@@ -216,7 +235,7 @@ def build_metiers():
 {faq_html(p['faq'], 'mq')}      </div>
     </div>
   </section>
-
+{blog_block(lang)}
   <section class="tsec">
     <div class="container">
 {cta_card(lang)}      <h2 class="tsec__h" style="margin-top:56px;font-size:clamp(20px,2vw,26px)">{esc(T['others'][lang])}</h2>
@@ -274,7 +293,7 @@ def build_metiers():
 {reco}      </div>
     </div>
   </section>
-
+{blog_block(lang)}
   <section class="tsec">
     <div class="container">
 {cta_card(lang)}    </div>
