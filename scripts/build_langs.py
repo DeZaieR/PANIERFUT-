@@ -154,13 +154,12 @@ def main():
 
     # sitemap.xml
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-    for page, prio in [('index.html', '1.0'), ('devis.html', '0.8'), ('audit.html', '0.7')]:
+    # Pages formulaire et pages légales : noindex (Search Console les classait « Explorée, actuellement non indexée »).
+    for page, prio in [('index.html', '1.0')]:
         alts = ''.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{url(l, page)}"/>\n' for l in ALL)
         alts += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url("fr", page)}"/>\n'
         for lang in ALL:
             xml += f'  <url>\n    <loc>{url(lang, page)}</loc>\n{alts}    <lastmod>{TODAY}</lastmod>\n    <priority>{prio}</priority>\n  </url>\n'
-    for page in LEGAL:
-        xml += f'  <url>\n    <loc>{SITE}{page}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>0.3</priority>\n  </url>\n'
     xml += '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(xml)
 

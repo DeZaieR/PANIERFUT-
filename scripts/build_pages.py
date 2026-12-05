@@ -109,7 +109,7 @@ def legal_page(fname, title, desc, sections, updated=UPDATED):
         f'<h1 class="page-hero__title intro" style="--d:1">{title}</h1>',
         f'      <p class="page-hero__meta intro" style="--d:2">{updated}</p>\n      <p class="legal__notice intro" style="--d:3" data-i18n="legal.notice">Page disponible en français uniquement.</p>')
     canon = f'<link rel="canonical" href="https://dyroweb.online/{fname}">\n'
-    html = head(f'{title} · DYRO WEB', desc, canon, url=fname) + shared + f'''<main id="top" tabindex="-1">
+    html = head(f'{title} · DYRO WEB', desc, canon, url=fname, robots='noindex, follow') + shared + f'''<main id="top" tabindex="-1">
 {hero}
   <section class="legal">
     <div class="container legal__grid">
@@ -277,7 +277,7 @@ hero = page_hero(
 
 devis = head('Demande de devis · DYRO WEB',
   'Demandez un devis pour votre site web : landing page, site vitrine, site multilingue ou boutique en ligne au Luxembourg. Estimation immédiate.',
-  hreflang, 'dv.doctitle', url='devis.html') + devis_shared + f'''<main id="top" tabindex="-1">
+  hreflang, 'dv.doctitle', url='devis.html', robots='noindex, follow') + devis_shared + f'''<main id="top" tabindex="-1">
 {hero}
   <section class="quote">
     <div class="container quote__grid">
@@ -445,7 +445,7 @@ au_hero = page_hero(
       <p class="audit-note intro" style="--d:4" data-i18n="au.note">{AF["au.note"]}</p>
       <p class="audit-msg" data-audit-msg role="status" aria-live="polite"></p>''')
 au_cats = ''.join(f'<li data-cat="{c}"><span class="audit-cat__k" data-i18n="au.cat.{c}">{AF["au.cat." + c]}</span><span class="audit-cat__bar"><i></i></span><span class="audit-cat__v">—</span></li>' for c in ['base', 'seo', 'mobile', 'langs', 'contact'])
-audit = head(AF['au.doctitle'], AF['au.lead'], au_hreflang, 'au.doctitle', url='audit.html') + shared + f'''<main id="top" tabindex="-1">
+audit = head(AF['au.doctitle'], AF['au.lead'], au_hreflang, 'au.doctitle', url='audit.html', robots='noindex, follow') + shared + f'''<main id="top" tabindex="-1">
 {au_hero}
   <section class="audit" data-audit hidden>
     <div class="container audit__grid">

@@ -61,6 +61,7 @@ pre = lambda lang: '/' if lang == 'fr' else f'/{lang}/'
 def shell(lang):
     s = open(os.path.join(ROOT, 'audit.html' if lang == 'fr' else f'{lang}/audit.html'), encoding='utf-8').read()
     head, rest = s.split('<main id="top"', 1)
+    head = re.sub(r'<meta name="robots"[^>]*>\n', '', head)  # les pages audit sont en noindex : ne pas le recopier
     tail = rest.split('</main>', 1)[1]
     tail = re.sub(r'<script src="[^"]*audit\.js[^"]*" defer></script>\n', '', tail)
     assert 'audit.js' not in tail
