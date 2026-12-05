@@ -144,7 +144,7 @@ def main():
         fr = head_links(fr, page, 'fr')
         open(path, 'w', encoding='utf-8').write(fr)
         for lang in LANGS:
-            html, missing = translate(fr, lang)
+            html, missing = translate(re.sub(r'  <!-- fr-only:start.*?<!-- fr-only:end -->\n\n', '', fr, flags=re.S), lang)
             html = head_links(html, page, lang)
             html = og_texts(html, page, lang)
             html = relink(html, lang)
