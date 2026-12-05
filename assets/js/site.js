@@ -534,7 +534,7 @@
 (() => {
   'use strict';
   const ORIGIN = 'https://app.cal.com';
-  const BRAND = '#c9a96a';
+  const BRAND = '#ffc21a';
   let started = false;
   const boot = () => {
     if (started) return;
