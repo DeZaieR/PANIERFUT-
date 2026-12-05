@@ -21,7 +21,7 @@ PAGES = ['index.html', 'devis.html', 'audit.html']
 LEGAL = ['mentions-legales.html', 'confidentialite.html', 'cgv.html']
 OG_LOCALE = {'fr': 'fr_LU', 'de': 'de_LU', 'en': 'en_GB', 'pt': 'pt_PT', 'lb': 'lb_LU'}
 TITLE_KEY = {'index.html': 'meta.title', 'devis.html': 'dv.doctitle', 'audit.html': 'au.doctitle'}
-TODAY = '2026-11-07'
+TODAY = '2026-12-05'
 
 src = open(os.path.join(ROOT, 'assets/js/i18n.js'), encoding='utf-8').read()
 DICT = json.loads(src.split('window.DYRO_I18N = ', 1)[1].rstrip().rstrip(';'))
